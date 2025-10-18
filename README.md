@@ -1,6 +1,11 @@
 # 🌙 Interactive Bedtime Story Builder
 
-An interactive bedtime storytelling system powered by LangGraph and OpenAI, featuring an **AI Judge** for quality assurance.
+[![Python](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://python.org)
+[![LangGraph](https://img.shields.io/badge/LangGraph-0.6.10+-green.svg)](https://langchain-ai.github.io/langgraph/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.40.0+-red.svg)](https://streamlit.io)
+[![OpenAI](https://img.shields.io/badge/OpenAI-gpt--3.5--turbo-purple.svg)](https://openai.com)
+
+An interactive bedtime storytelling system powered by **LangGraph** and **OpenAI**, featuring an **AI Judge** for quality assurance and **content safety** for children ages 5-10.
 
 ## ✨ Features
 
@@ -20,6 +25,8 @@ Clean, user-centric architecture with AI quality assurance:
 
 ```
 User Request
+    ↓
+🔒 Content Safety Check (OpenAI Moderation)
     ↓
 📖 Setup Section (introduces characters & setting)
     ↓
@@ -57,13 +64,19 @@ User Request
 │   ├── models.py           # Data models
 │   └── app.py              # Streamlit UI with 3 tabs
 ├── requirements.txt
-├── CONTENT_SAFETY.md       # Safety system documentation
 └── .env                    # OPENAI_API_KEY
 ```
 
 ## 🚀 Quick Start
 
-### 1. Install Dependencies
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/aneesh2411/ai-bedtime-story-builder.git
+cd ai-bedtime-story-builder
+```
+
+### 2. Install Dependencies
 
 ```bash
 # Using uv (recommended)
@@ -73,15 +86,15 @@ uv sync
 pip install -r requirements.txt
 ```
 
-### 2. Set Up API Key
+### 3. Set Up API Key
 
 Create a `.env` file:
 
-```
-OPENAI_API_KEY=your-openai-api-key-here
+```bash
+echo "OPENAI_API_KEY=your-openai-api-key-here" > .env
 ```
 
-### 3. Run the App
+### 4. Run the Application
 
 ```bash
 # Option 1: Using main.py
@@ -89,7 +102,12 @@ python main.py
 
 # Option 2: Direct streamlit
 streamlit run src/app.py
+
+# Option 3: Using convenience script (Unix/Mac)
+./start.sh
 ```
+
+The application will open in your web browser at `http://localhost:8501`.
 
 ## 🎯 How to Use
 
@@ -121,6 +139,38 @@ streamlit run src/app.py
    - View the system architecture diagram
    - Create another story!
 
+## 🔒 Content Safety
+
+This system implements **comprehensive content safety** specifically designed for children's bedtime stories:
+
+- **Input Screening**: Blocks inappropriate requests before generation
+- **Output Monitoring**: Checks all generated content
+- **OpenAI Moderation API**: Industry-standard safety checks
+- **Custom Rules**: Bedtime-specific content filtering
+- **Zero Cost**: Moderation API is free
+
+**Safety Categories Checked**:
+- Violence, hate speech, harassment
+- Self-harm, sexual content
+- Age-inappropriate themes
+- Custom bedtime rules (no scary/horror content)
+
+## ⚖️ AI Judge System
+
+The AI Judge evaluates stories across **7 quality dimensions**:
+
+| Dimension | Weight | Description |
+|-----------|--------|-------------|
+| **Creativity** | 15% | Imagination and originality |
+| **Moral Value** | 15% | Positive lessons and values |
+| **Language Simplicity** | 15% | Age-appropriate clarity |
+| **Emotional Tone** | 15% | Gentle and comforting |
+| **Engagement** | 15% | Child will enjoy it |
+| **Safety** | 15% | No fear/violence |
+| **Coherence** | 10% | Clear structure |
+
+**Automatic Improvement**: If score < 80/100, judge automatically generates an improved version.
+
 ## 🎨 Key Design Principles
 
 ### Simplicity
@@ -149,7 +199,7 @@ streamlit run src/app.py
 - **Pydantic** - Data validation
 
 **How It Works:**
-- LangGraph creates a linear workflow with 5 nodes (one per section)
+- LangGraph creates a linear workflow with 6 nodes
 - After each node, execution pauses (interrupt)
 - User reviews and approves or regenerates
 - Checkpointer maintains state across interrupts
@@ -204,14 +254,38 @@ A: Yes! Click the "📥 Download Story" button when complete.
 **Q: What if I don't like a section?**
 A: Just click "🔄 Regenerate" or use "✏️ Request Specific Changes" to modify it!
 
+**Q: Is my data safe?**
+A: Yes! All content is screened for safety, and no personal data is stored.
+
+## 📈 Performance & Cost
+
+- **Model**: gpt-3.5-turbo only
+- **Typical story length**: 200-400 words (1-3 min reading time)
+- **Cost per story**: ~$0.015-0.03
+- **Generation time**: 20-40 seconds for complete story + evaluation
+- **Safety checks**: < 1 second added latency
+
+## 🤝 Contributing
+
+This is an assignment submission, but suggestions are welcome! Feel free to:
+- Report issues
+- Suggest improvements
+- Fork for your own projects
+
+## 📄 License
+
+This project is created for educational purposes as part of an AI Agent Deployment Engineer assignment.
+
 ## 🙏 Credits
 
 Built as a demonstration of interactive AI storytelling using:
-- LangGraph for state management
-- OpenAI for generation
-- Streamlit for the interface
+- **LangGraph** for state management
+- **OpenAI** for generation and safety
+- **Streamlit** for the interface
 
 ---
 
 **Happy Storytelling!** 🌙✨
 
+[![GitHub stars](https://img.shields.io/github/stars/aneesh2411/ai-bedtime-story-builder?style=social)](https://github.com/aneesh2411/ai-bedtime-story-builder)
+[![GitHub forks](https://img.shields.io/github/forks/aneesh2411/ai-bedtime-story-builder?style=social)](https://github.com/aneesh2411/ai-bedtime-story-builder)
