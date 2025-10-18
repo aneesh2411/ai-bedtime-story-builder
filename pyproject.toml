@@ -1,0 +1,15 @@
+[project]
+name = "interactive-bedtime-stories"
+version = "1.0.0"
+description = "Simple interactive bedtime storytelling with LangGraph"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=0.3.27",
+    "langgraph>=0.6.10",
+    "langchain-openai>=0.2.0",
+    "streamlit>=1.40.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "openai>=1.0.0",
+]
